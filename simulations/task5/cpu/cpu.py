@@ -3,8 +3,11 @@ class CPU:
         self.job = None
 
     def is_free(self):
-        return self.job is None
-
+        if self.job is None:
+            return True
+        else:
+            return False
+        
     def add_job(self, job):
         self.job = job
 

@@ -3,14 +3,9 @@ from ..job import Job
 from ..event import Event
 from ..cpu import CPU
 
-
-QUANTUM = 0.1
 SWAP_TIME = 0.015
-MEAN_THINK_TIME = 25.0
-MEAN_SERVICE_TIME = 0.8
-DEFAULT_STOP_VALUE = 1000
-STOP_AFTER_JOBS = "Number of jobs"
-STOP_AFTER_RUNTIME = "CPU run time"
+JOBS = "jobs"
+TIME = "time"
 
 EVENT_ARRIVAL = 1
 EVENT_END_CPU_RUN = 2
@@ -21,11 +16,11 @@ class Simulation:
     def __init__(
         self,
         number_of_terminals,
-        think_time_mean=MEAN_THINK_TIME,
-        service_time_mean=MEAN_SERVICE_TIME,
-        quantum_time=QUANTUM,
-        stopping_condition=STOP_AFTER_JOBS,
-        stopping_value=DEFAULT_STOP_VALUE,
+        think_time_mean,
+        service_time_mean,
+        quantum_time,
+        stopping_condition,
+        stopping_value,
     ):
         self.number_of_terminals = number_of_terminals
         self.think_time_mean = think_time_mean
@@ -53,7 +48,7 @@ class Simulation:
         for i in range(self.number_of_terminals):
             self.event_list.append(Event(self.get_think_time(), EVENT_ARRIVAL))
 
-        if self.stopping_condition == STOP_AFTER_RUNTIME:
+        if self.stopping_condition == TIME:
             self.event_list.append(Event(self.stopping_value, EVENT_END_SIMULATION))
 
     def get_think_time(self):
@@ -104,7 +99,7 @@ class Simulation:
             self.response_times.append(self.clock - job.arrival_time)
             self.completed_jobs += 1
             if (
-                self.stopping_condition == STOP_AFTER_JOBS
+                self.stopping_condition == JOBS
                 and self.completed_jobs >= self.stopping_value
             ):
                 self.event_list.append(Event(self.clock, EVENT_END_SIMULATION))

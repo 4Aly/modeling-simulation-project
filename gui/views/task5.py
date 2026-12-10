@@ -15,8 +15,8 @@ if str(project_root) not in sys.path:
 from simulations.task4 import rngs
 from simulations.task5.simulation import (
     Simulation,
-    STOP_AFTER_JOBS,
-    STOP_AFTER_RUNTIME,
+    JOBS,
+    TIME,
 )
 
 
@@ -85,7 +85,7 @@ class Task5Page(customtkinter.CTkFrame):
             ("Thinking time distribution mean (s)", "think_time_mean", "25"),
             ("Service time distribution mean (s)", "service_time_mean", "0.8"),
             ("Quantum time (s)", "quantum_time", "0.1"),
-            ("Stopping condition", "stopping_condition", STOP_AFTER_JOBS),
+            ("Stopping condition", "stopping_condition", JOBS),
             ("Stopping value", "stopping_value", "1000"),
         )
         for field_index, (label, name, default) in enumerate(input_fields):
@@ -114,7 +114,7 @@ class Task5Page(customtkinter.CTkFrame):
             if name == "stopping_condition":
                 self.stopping_condition_menu = customtkinter.CTkOptionMenu(
                     group,
-                    values=(STOP_AFTER_JOBS, STOP_AFTER_RUNTIME),
+                    values=(JOBS, TIME),
                     command=self.update_stopping_value_label,
                     height=32,
                 )
@@ -162,7 +162,7 @@ class Task5Page(customtkinter.CTkFrame):
         )
 
     def update_stopping_value_label(self, stopping_condition):
-        if stopping_condition == STOP_AFTER_JOBS:
+        if stopping_condition == JOBS:
             label_text = "Number of jobs"
         else:
             label_text = "CPU run time (s)"
@@ -427,11 +427,11 @@ class Task5Page(customtkinter.CTkFrame):
                 ),
                 "stopping_condition": self.stopping_condition_menu.get(),
             }
-            if values["stopping_condition"] == STOP_AFTER_JOBS:
+            if values["stopping_condition"] == JOBS:
                 values["stopping_value"] = int(
                     self.input_entries["stopping_value"].get()
                 )
-            elif values["stopping_condition"] == STOP_AFTER_RUNTIME:
+            elif values["stopping_condition"] == TIME:
                 values["stopping_value"] = float(
                     self.input_entries["stopping_value"].get()
                 )
@@ -673,8 +673,8 @@ if str(project_root) not in sys.path:
 from simulations.task4 import rngs
 from simulations.task5.simulation import (
     Simulation,
-    STOP_AFTER_JOBS,
-    STOP_AFTER_RUNTIME,
+    JOBS,
+    TIME,
 )
 
 
@@ -743,7 +743,7 @@ class Task5Page(customtkinter.CTkFrame):
             ("Thinking time distribution mean (s)", "think_time_mean", "25"),
             ("Service time distribution mean (s)", "service_time_mean", "0.8"),
             ("Quantum time (s)", "quantum_time", "0.1"),
-            ("Stopping condition", "stopping_condition", STOP_AFTER_JOBS),
+            ("Stopping condition", "stopping_condition", JOBS),
             ("Stopping value", "stopping_value", "1000"),
         )
         for field_index, (label, name, default) in enumerate(input_fields):
@@ -772,7 +772,7 @@ class Task5Page(customtkinter.CTkFrame):
             if name == "stopping_condition":
                 self.stopping_condition_menu = customtkinter.CTkOptionMenu(
                     group,
-                    values=(STOP_AFTER_JOBS, STOP_AFTER_RUNTIME),
+                    values=(JOBS, TIME),
                     command=self.update_stopping_value_label,
                     height=32,
                 )
@@ -820,7 +820,7 @@ class Task5Page(customtkinter.CTkFrame):
         )
 
     def update_stopping_value_label(self, stopping_condition):
-        if stopping_condition == STOP_AFTER_JOBS:
+        if stopping_condition == JOBS:
             label_text = "Number of jobs"
         else:
             label_text = "CPU run time (s)"
@@ -1085,11 +1085,11 @@ class Task5Page(customtkinter.CTkFrame):
                 ),
                 "stopping_condition": self.stopping_condition_menu.get(),
             }
-            if values["stopping_condition"] == STOP_AFTER_JOBS:
+            if values["stopping_condition"] == JOBS:
                 values["stopping_value"] = int(
                     self.input_entries["stopping_value"].get()
                 )
-            elif values["stopping_condition"] == STOP_AFTER_RUNTIME:
+            elif values["stopping_condition"] == TIME:
                 values["stopping_value"] = float(
                     self.input_entries["stopping_value"].get()
                 )
